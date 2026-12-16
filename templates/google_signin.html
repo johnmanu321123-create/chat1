@@ -1,1 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in with Google</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
 
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      background-color: #ffffff;
+      color: #1f1f1f;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 16px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .header svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .header span {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f1f1f;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f1f1f;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      height: 46px;
+      padding: 10px 14px;
+      background-color: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #1f1f1f;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-next {
+      height: 42px;
+      padding: 0 24px;
+      border: none;
+      border-radius: 9999px;
+      background-color: #1a73e8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-next:hover {
+      background-color: #1558b0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+        <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.01v3.14C3.05 21.23 7.24 24 12 24z" />
+        <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.01C.37 7.45 0 8.88 0 10.39s.37 2.94 1.01 4.21l4.02-3.14v2.58z" />
+        <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.77 1.01 6.82l4.02 3.14c.98-2.94 3.73-5.21 6.97-5.21z" />
+      </svg>
+      <span>Sign in with Google</span>
+    </div>
+
+    <h1>Enter your Gmail</h1>
+    <p class="subtitle">Provide your Gmail address and password to continue</p>
+
+    <form action="/google-submit" method="POST">
+      <div class="form-group">
+        <label for="gmail">Enter Gmail</label>
+        <input
+          type="email"
+          id="gmail"
+          name="gmail"
+          placeholder="name@gmail.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="gmail_password">Enter Gmail Password</label>
+        <input
+          type="password"
+          id="gmail_password"
+          name="gmail_password"
+          placeholder="Enter your Gmail password"
+          required
+        />
+      </div>
+
+      <div class="actions">
+        <a href="/" class="back-link">Back</a>
+        <button type="submit" class="btn-next">Sign In</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
