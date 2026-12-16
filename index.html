@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      background-color: #000000;
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .doodle {
+      position: fixed;
+      color: #ffffff;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .doodle-star-1 {
+      top: 7%;
+      left: 8%;
+      width: 44px;
+      height: 44px;
+      opacity: 0.28;
+    }
+
+    .doodle-star-2 {
+      top: 15%;
+      right: 10%;
+      width: 28px;
+      height: 28px;
+      opacity: 0.22;
+    }
+
+    .doodle-star-3 {
+      bottom: 12%;
+      left: 12%;
+      width: 26px;
+      height: 26px;
+      opacity: 0.2;
+    }
+
+    .doodle-star-4 {
+      bottom: 9%;
+      right: 9%;
+      width: 48px;
+      height: 48px;
+      opacity: 0.26;
+    }
+
+    .doodle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .doodle-badge svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .signin-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background-color: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #a1a1aa;
+      text-align: center;
+    }
+
+    .google-bar {
+      width: 100%;
+      height: 46px;
+      padding: 0 18px;
+      background-color: #000000;
+      border: 1px solid #3f3f46;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .google-bar:hover {
+      border-color: #ffffff;
+      background-color: #111113;
+    }
+
+    .google-bar svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: #71717a;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #27272a;
+    }
+
+    form {
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e4e4e7;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      background-color: #000000;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+    }
+
+    input::placeholder {
+      color: #71717a;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 44px;
+      margin-top: 8px;
+      border: 1px solid #ffffff;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #e4e4e7;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <svg class="doodle doodle-star-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+  <svg class="doodle doodle-star-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+  <svg class="doodle doodle-star-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+  <svg class="doodle doodle-star-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+
+  <div class="signin-card">
+    <div class="doodle-badge" aria-label="Gemini 4 Hydrogen">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.5C12 8.2 15.8 12 22.5 12C15.8 12 12 15.8 12 22.5C12 15.8 8.2 12 1.5 12C8.2 12 12 8.2 12 1.5Z" />
+      </svg>
+      <span>GEMINI 4 HYDROGEN</span>
+    </div>
+
+    <h1>Sign In</h1>
+    <p class="subtitle">Choose an option to continue</p>
+
+    <a href="/google-signin" class="google-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+        <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.01v3.14C3.05 21.23 7.24 24 12 24z" />
+        <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.01C.37 7.45 0 8.88 0 10.39s.37 2.94 1.01 4.21l4.02-3.14v2.58z" />
+        <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.77 1.01 6.82l4.02 3.14c.98-2.94 3.73-5.21 6.97-5.21z" />
+      </svg>
+      <span>Continue with Google</span>
+    </a>
+
+    <div class="divider">or</div>
+
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-submit">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>
